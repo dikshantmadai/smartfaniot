@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create IoThings Dashboard Account</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-body">
+  <main class="login-panel">
+    <div class="login-brand">
+      <span class="login-mark">IoT</span>
+      <div>
+        <p class="eyebrow">Secure Dashboard Access</p>
+        <strong>IoThings Analytics Portal</strong>
+      </div>
+    </div>
+
+    <h1>Register</h1>
+    <p>Create an account for accessing the protected IoThings analytics dashboard.</p>
+
+    <section id="registerError" class="login-error" hidden>
+      Please enter a username and matching passwords with at least 6 characters.
+    </section>
+
+    <section id="existsError" class="login-error" hidden>
+      This username already exists. Please choose another username.
+    </section>
+
+    <form action="/register" method="post">
+      <label class="login-field">
+        Username
+        <input name="username" autocomplete="username" placeholder="Choose a username" required>
+      </label>
+
+      <label class="login-field">
+        Password
+        <input name="password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+      </label>
+
+      <label class="login-field">
+        Confirm Password
+        <input name="confirmPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Repeat your password" required>
+      </label>
+
+      <button class="login-button" type="submit">Create Account</button>
+    </form>
+
+    <p class="auth-switch">
+      Already registered?
+      <a href="/login">Back to login</a>
+    </p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("registerError").hidden = !params.has("error");
+    document.getElementById("existsError").hidden = !params.has("exists");
+  </script>
+</body>
+</html>

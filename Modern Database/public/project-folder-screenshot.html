@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IoThings Project Directory</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .header {
+      background: #e0f2fe;
+      padding: 34px 54px 28px;
+      border-bottom: 1px solid #bae6fd;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 42px;
+      letter-spacing: 0;
+    }
+    .path {
+      color: #475569;
+      font-size: 22px;
+    }
+    .card {
+      margin: 34px auto;
+      width: 92%;
+      max-width: 1320px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+    .intro {
+      margin: 0 0 26px;
+      color: #475569;
+      font-size: 18px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 25px;
+    }
+    .row:nth-child(even) { background: #f8fafc; }
+    .icon {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .folder .icon {
+      background: #0ea5e9;
+      position: relative;
+    }
+    .folder .icon::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 4px;
+      width: 15px;
+      height: 9px;
+      background: #38bdf8;
+      border-radius: 3px 3px 0 0;
+    }
+    .file .icon {
+      background: #e2e8f0;
+      border: 1px solid #94a3b8;
+      position: relative;
+    }
+    .file .icon::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -1px;
+      border-left: 9px solid transparent;
+      border-bottom: 9px solid #cbd5e1;
+    }
+    .folder .name { color: #0369a1; font-weight: 700; }
+    .file .name { color: #1e293b; }
+    .evidence {
+      margin-top: 24px;
+      padding: 12px 18px;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #166534;
+      font-size: 18px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>IoThings Project Directory</h1>
+    <div class="path">D:\Desktop 2\Modern Database</div>
+  </div>
+  <main class="card">
+    <h2>Final implementation files</h2>
+    <p class="intro">MQTT pipeline, MongoDB API server, dashboard, dataset and report assets.</p>
+    <div class="row folder"><span class="icon"></span><span class="name">public</span></div>
+    <div class="row folder"><span class="icon"></span><span class="name">report_images</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">.env</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">package.json</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">publisher.py</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">live_publisher.py</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">subscriber.js</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">server.js</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">import_new_dataset.js</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">Smart_Fan_and_Lighting_Automation_Dataset.csv</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">new_sensor_readings.csv</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">README.md</span></div>
+    <div class="row file"><span class="icon"></span><span class="name">IoThings_End_to_End_Architecture.drawio</span></div>
+    <div class="evidence">Evidence: final project folder containing the data pipeline, API, dashboard and dataset files.</div>
+  </main>
+</body>
+</html>

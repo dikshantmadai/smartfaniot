@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoThings Smart Home Automation Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-title">
+      <p class="eyebrow">MongoDB Replica Set Analytics</p>
+      <h1>IoThings Smart Home Automation Dashboard</h1>
+      <p class="page-subtitle">Monitor live smart home readings, MongoDB analytics and location-based sensor performance.</p>
+    </div>
+    <div class="header-actions">
+      <button id="refreshButton" class="secondary-button" type="button">Refresh</button>
+      <form action="/logout" method="post">
+        <button class="secondary-button" type="submit">Logout</button>
+      </form>
+      <div class="status-panel">
+        <span class="status-dot"></span>
+        <span><strong id="recordCount">Loading</strong> sensor records</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="errorBox" class="error-box" hidden></section>
+
+    <section class="filter-panel" aria-label="Dashboard filters">
+      <label class="filter-field">
+        Location
+        <select id="locationFilter">
+          <option value="">All locations</option>
+          <option value="Bedroom">Bedroom</option>
+          <option value="Kitchen">Kitchen</option>
+          <option value="Living Room">Living Room</option>
+        </select>
+      </label>
+      <span id="activeFilterLabel">Showing all locations</span>
+    </section>
+
+    <section class="kpi-grid" aria-label="IoThings summary metrics">
+      <article class="kpi-card">
+        <span>Total Records</span>
+        <strong id="kpiTotalRecords">Loading</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Fan ON Records</span>
+        <strong id="kpiFanOn">Loading</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Light ON Records</span>
+        <strong id="kpiLightOn">Loading</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Max Temperature</span>
+        <strong id="kpiMaxTemperature">Loading</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Latest Reading</span>
+        <strong id="kpiLatestReading">Loading</strong>
+      </article>
+    </section>
+
+    <div class="dashboard-toolbar">
+      <span id="lastUpdated">Last updated: loading</span>
+      <span>Auto-refresh: 10 seconds</span>
+    </div>
+
+    <section class="dashboard-grid" aria-label="IoThings visualization charts">
+      <article class="chart-card">
+        <h2>Average Temperature by Location</h2>
+        <div class="chart-frame"><canvas id="avgTemperatureChart"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2>Average Humidity by Location</h2>
+        <div class="chart-frame"><canvas id="avgHumidityChart"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2>Average Light Level by Location</h2>
+        <div class="chart-frame"><canvas id="avgLightLevelChart"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2>Fan ON vs OFF</h2>
+        <div class="chart-frame"><canvas id="fanStatusChart"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2>Light ON vs OFF</h2>
+        <div class="chart-frame"><canvas id="lightStatusChart"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2>Fan Speed Distribution</h2>
+        <div class="chart-frame"><canvas id="fanSpeedChart"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2>Sensor Records by Device Type</h2>
+        <div class="chart-frame"><canvas id="deviceTypeChart"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2>Sensor Records by Location</h2>
+        <div class="chart-frame"><canvas id="locationChart"></canvas></div>
+      </article>
+
+      <article class="chart-card">
+        <h2>Maximum Temperature by Location</h2>
+        <div class="chart-frame"><canvas id="maxTemperatureChart"></canvas></div>
+      </article>
+
+      <article class="chart-card wide">
+        <h2>Temperature Trend Over Time</h2>
+        <div class="chart-frame"><canvas id="temperatureTrendChart"></canvas></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>

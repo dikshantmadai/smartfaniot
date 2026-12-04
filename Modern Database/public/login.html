@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoThings Dashboard Login</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-body">
+  <main class="login-panel">
+    <div class="login-brand">
+      <span class="login-mark">IoT</span>
+      <div>
+        <p class="eyebrow">Secure Dashboard Access</p>
+        <strong>IoThings Analytics Portal</strong>
+      </div>
+    </div>
+    <h1>IoThings Login</h1>
+    <p>Sign in to view the smart home analytics dashboard and protected API data.</p>
+
+    <section id="loginError" class="login-error" hidden>
+      Invalid username or password.
+    </section>
+
+    <section id="registeredMessage" class="login-success" hidden>
+      Registration successful. Please login with your new account.
+    </section>
+
+    <form action="/login" method="post">
+      <label class="login-field">
+        Username
+        <input name="username" autocomplete="username" placeholder="Enter your username" required>
+      </label>
+
+      <label class="login-field">
+        Password
+        <input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </label>
+
+      <button class="login-button" type="submit">Login</button>
+    </form>
+
+    <p class="auth-switch">
+      New dashboard user?
+      <a href="/register">Create an account</a>
+    </p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById("loginError").hidden = !params.has("error");
+    document.getElementById("registeredMessage").hidden = !params.has("registered");
+  </script>
+</body>
+</html>

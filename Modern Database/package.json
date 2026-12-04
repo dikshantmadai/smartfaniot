@@ -1,0 +1,19 @@
+{
+  "name": "iotthings-mqtt-subscriber",
+  "version": "1.0.0",
+  "description": "IoThings Smart Home Automation MQTT subscriber and REST API.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "server": "node server.js",
+    "import:new": "node import_new_dataset.js",
+    "subscriber": "node subscriber.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0",
+    "mqtt": "^5.10.3",
+    "pptxgenjs": "^4.0.1"
+  }
+}
